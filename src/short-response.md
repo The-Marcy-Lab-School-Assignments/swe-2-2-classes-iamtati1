@@ -16,7 +16,7 @@ With OOP in JavaScript, it's possible to use factory functions to achieve encaps
 How would you explain to a budding developer what the drawbacks of using factory functions are and why it is better to use classes instead?
 
 ## Response 1
-
+The drawbacks of **factory functions** are they can waste memory and slow things down. When we use factory functions, we are creating many copies of the objects we create. Too many copies can slow things down and waste memory. Factory functions are great for small, simple objects or one-off patterns. **Classes** are better for when your app grows and you need multiple related objects that share behavior.
 
 ---
 
@@ -25,7 +25,8 @@ How would you explain to a budding developer what the drawbacks of using factory
 Explain what factors you should consider when deciding to make a property/method private? Provide an example to support your response.
 
 ## Response 2
-
+You should consider making a property or method private when it shouldn’t be directly ***accessed or modified*** from outside the class.
+For example if a property represents private info, or if we have a ***method*** the holds information that shouldn't be broadcasted to everyone, it should be private. This ensures that the data is accessed how it should be accessed and not letting external code directly manipulate it.
 
 ---
 
@@ -34,6 +35,20 @@ Explain what factors you should consider when deciding to make a property/method
 Explain what factors you should consider when deciding to make a property/method static? Provide an example to support your response.
 
 ## Response 3
+You should make a **property/method** static when it belongs to the **class** itself. If the data or behavior is shared by all objects or doesn’t depend on any specific instance’s state, it should be **static**.
+
+A static method might deal with general calculations, while instance methods deal with object-specific data.
+
+### Example:
+``` class MathHelper {
+  static add(a, b) {
+    return a + b;
+  }
+}
+
+console.log(MathHelper.add(2, 3)); // 5
+```
+Here `add()` is **static** because like mentioned before it’s a general math operation. It doesn’t need a specific object to work. It belongs to the `MathHelper` class itself, not to any instance of it.
 
 ---
 
@@ -56,3 +71,6 @@ class Vault {
 Identify what the mistake is, explain why it is a problem, and suggest a way to fix it.
 
 ## Response 4
+This `listSecrets()` method directly returns the private `#secrets` array. Returning this private secrets array gives outside code a reference to this array meaning it would be shared. Anyone can then modify it which defeats the whole purpose of making it a private array `(#secrets)`.
+
+The best way to fix this is to return a copy of the array instead of the original. It's so external code can’t modify the **internal** state of the **class**.
